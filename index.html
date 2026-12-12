@@ -14,10 +14,10 @@
   .searchbox input { width:100%; font-size:15px; padding:11px 14px; border:2px solid #F0A13C; border-radius:999px; background:#fff; color:#3A2A1A; outline:none; }
   .searchbox input:focus { border-color:#D63A2F; }
   #hitcount { font-size:12px; color:#8A4B12; padding:4px 6px 0; min-height:16px; }
-  nav.tags { position:sticky; top:56px; z-index:10; background:#FFF7EA; padding:4px 0 8px; display:flex; flex-wrap:wrap; gap:6px; }
-  nav.tags a { flex:1 1 30%; text-align:center; text-decoration:none; background:#fff; color:#8A4B12; border:2px solid #F0A13C; border-radius:999px; padding:8px 2px; font-size:13px; font-weight:bold; }
-  nav.tags a:active { background:#FDEBC8; }
-  section { margin-top:26px; scroll-margin-top:110px; }
+  nav.tags { position:sticky; top:56px; z-index:10; background:#FFF7EA; padding:4px 0 0; display:flex; gap:4px; overflow-x:auto; -webkit-overflow-scrolling:touch; border-bottom:3px solid #F0A13C; }
+  nav.tags button { flex:none; font-family:inherit; cursor:pointer; background:#FDEBC8; color:#8A4B12; border:2px solid #F0A13C; border-bottom:none; border-radius:12px 12px 0 0; padding:10px 13px; font-size:13.5px; font-weight:bold; white-space:nowrap; }
+  nav.tags button.active { background:#F0A13C; color:#fff; }
+  section { margin-top:22px; }
   .cat-head { display:flex; align-items:flex-end; gap:10px; margin-bottom:6px; }
   .cat-head img.guide { height:92px; width:auto; }
   .bubble { position:relative; background:#fff; border:2px solid #E8D9BE; border-radius:14px; padding:8px 12px; font-size:13px; margin-bottom:14px; }
@@ -55,14 +55,15 @@
     <div id="hitcount"></div>
   </div>
 
-  <nav class="tags">
-    <a href="#eisei">衛生・安全</a>
-    <a href="#dougu">調理の道具</a>
-    <a href="#mi">身につけるもの</a>
-    <a href="#netsu">熱中症対策</a>
-    <a href="#shoku">食材と本</a>
-    <a href="#shomo">洗濯・消耗品</a>
-    <a href="#shop">ショップ＆スタンプ</a>
+  <nav class="tags" id="tabs">
+    <button data-tab="all" class="active">すべて</button>
+    <button data-tab="eisei">衛生・安全</button>
+    <button data-tab="dougu">調理の道具</button>
+    <button data-tab="mi">身につけるもの</button>
+    <button data-tab="netsu">熱中症対策</button>
+    <button data-tab="shoku">食材と本</button>
+    <button data-tab="shomo">洗濯・消耗品</button>
+    <button data-tab="shop">ショップ＆スタンプ</button>
   </nav>
 
   <section id="eisei">
@@ -451,25 +452,39 @@
   </footer>
 </div>
 <script>
-  var q = document.getElementById('q');
-  var hit = document.getElementById('hitcount');
-  q.addEventListener('input', function(){
-    var word = q.value.trim().toLowerCase();
-    var cards = document.querySelectorAll('.card, .shop-card');
+  var currentTab = 'all';
+  function applyView(){
+    var word = document.getElementById('q').value.trim().toLowerCase();
     var count = 0;
-    cards.forEach(function(c){
-      var show = !word || c.textContent.toLowerCase().indexOf(word) >= 0;
-      c.style.display = show ? '' : 'none';
-      if (show) count++;
-    });
     document.querySelectorAll('section').forEach(function(s){
-      var visible = s.querySelectorAll('.card:not([style*="none"]), .shop-card:not([style*="none"])');
-      s.style.display = (!word || visible.length > 0) ? '' : 'none';
+      var inTab = !word && (currentTab === 'all' || s.id === currentTab);
+      var any = false;
+      s.querySelectorAll('.card, .shop-card').forEach(function(c){
+        var match = !word || c.textContent.toLowerCase().indexOf(word) >= 0;
+        var show = word ? match : inTab;
+        c.style.display = show ? '' : 'none';
+        if (show) { any = true; if (word) count++; }
+      });
+      s.style.display = (word ? any : inTab) ? '' : 'none';
     });
     var outro = document.querySelector('.outro');
-    if (outro) outro.style.display = word ? 'none' : '';
-    hit.textContent = word ? (count > 0 ? '「' + q.value.trim() + '」が ' + count + ' 件見つかりました' : '「' + q.value.trim() + '」は見つかりませんでした') : '';
+    if (outro) outro.style.display = (!word && (currentTab === 'all' || currentTab === 'shop')) ? '' : 'none';
+    var sel = document.querySelector('.selector');
+    if (sel) sel.style.display = (!word && currentTab === 'all') ? '' : 'none';
+    document.getElementById('hitcount').textContent = word ? (count > 0 ? '「' + word + '」が ' + count + ' 件見つかりました' : '「' + word + '」は見つかりませんでした') : '';
+  }
+  document.querySelectorAll('#tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      currentTab = b.getAttribute('data-tab');
+      document.getElementById('q').value = '';
+      applyView();
+      window.scrollTo({ top: document.getElementById('tabs').offsetTop - 56, behavior:'smooth' });
+    });
   });
+  document.getElementById('q').addEventListener('input', applyView);
+  applyView();
 </script>
 </body>
 </html>
