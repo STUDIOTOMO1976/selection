@@ -315,7 +315,7 @@
       </div>
     </div>
 
-    <div class="card" data-aud="both">
+    <div class="card" data-aud="both" data-home-name="ポカリスエット 900ml×6本入" data-home-note="すぐ配れるボトルタイプ。6本入 1,852円（送料込み）。" data-home-href="https://a.r10.to/hFkUBZ" data-home-img="img/products/p27h.jpg">
       <img src="img/products/p27.jpg" alt="ポカリスエット900ml">
       <div class="info">
         <h3>ポカリスエット 900ml×12本入</h3>
@@ -324,7 +324,7 @@
       </div>
     </div>
 
-    <div class="card" data-aud="both">
+    <div class="card" data-aud="both" data-home-price="10個セット 2,705円（送料込み）" data-home-href="https://a.r10.to/hgJuks" data-home-img="img/products/p25h.jpg">
       <img src="img/products/p25.jpg" alt="パンチクール">
       <div class="info">
         <h3>パンチクール 瞬間冷却剤</h3>
@@ -410,7 +410,7 @@
       </div>
     </div>
 
-    <div class="card" data-aud="home">
+    <div class="card" data-aud="home" data-home-name="トイレットペーパー 5倍巻き 8ロール" data-home-note="長持ちする5倍巻き。8ロール入り（パルプタイプ）。" data-home-price="2,450円（送料無料）" data-home-href="https://a.r10.to/h5Ichb" data-home-img="img/products/p15h.jpg">
       <img src="img/products/p15.jpg" alt="トイレットペーパー">
       <div class="info">
         <h3>トイレットペーパー 5倍巻き 16ロール</h3>
@@ -479,6 +479,16 @@
       var inTab = !word && (currentTab === 'all' || s.id === currentTab);
       var any = false;
       s.querySelectorAll('.card, .shop-card').forEach(function(c){
+        if (c.getAttribute('data-home-href')) {
+          var img = c.querySelector('img'), h3 = c.querySelector('h3'), note = c.querySelector('.info p'), price = c.querySelector('.price'), btn = c.querySelector('.btn');
+          if (!c.getAttribute('data-orig-href')) { c.setAttribute('data-orig-href', btn.getAttribute('href')); c.setAttribute('data-orig-img', img.getAttribute('src')); c.setAttribute('data-orig-name', h3.textContent); c.setAttribute('data-orig-note', note.textContent); if (price) c.setAttribute('data-orig-price', price.textContent); }
+          var home = (audFilter === 'home');
+          btn.setAttribute('href', home ? c.getAttribute('data-home-href') : c.getAttribute('data-orig-href'));
+          img.setAttribute('src', home && c.getAttribute('data-home-img') ? c.getAttribute('data-home-img') : c.getAttribute('data-orig-img'));
+          h3.textContent = home && c.getAttribute('data-home-name') ? c.getAttribute('data-home-name') : c.getAttribute('data-orig-name');
+          note.textContent = home && c.getAttribute('data-home-note') ? c.getAttribute('data-home-note') : c.getAttribute('data-orig-note');
+          if (price) price.textContent = home && c.getAttribute('data-home-price') ? c.getAttribute('data-home-price') : c.getAttribute('data-orig-price');
+        }
         var match = !word || c.textContent.toLowerCase().indexOf(word) >= 0;
         var audOk = audFilter === 'all' || !c.getAttribute('data-aud') || c.getAttribute('data-aud') === 'both' || c.getAttribute('data-aud') === audFilter;
         var show = (word ? match : inTab) && audOk;
