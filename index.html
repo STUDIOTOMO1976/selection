@@ -5,271 +5,435 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>給食会社の購買部長がセレクション</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", sans-serif;
-    background: #faf7f2;
-    color: #333;
-    line-height: 1.7;
-  }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 20px 48px; }
-  header { text-align: center; }
-  header .kicker { font-size: 13px; letter-spacing: 0.15em; color: #b0722a; font-weight: bold; }
-  header h1 { font-size: 26px; line-height: 1.4; margin: 10px 0 12px; }
-  header p.sub { font-size: 14px; color: #666; }
-  .intro { display: flex; align-items: flex-end; gap: 10px; margin: 22px 0 4px; }
-  .intro img.chara { width: 110px; flex-shrink: 0; }
-  .bubble {
-    position: relative;
-    background: #fff;
-    border: 2px solid #f0c98a;
-    border-radius: 14px;
-    padding: 12px 16px;
-    font-size: 14.5px;
-    text-align: left;
-  }
-  .bubble:after {
-    content: "";
-    position: absolute;
-    left: -12px; bottom: 22px;
-    border: 6px solid transparent;
-    border-right: 8px solid #f0c98a;
-  }
-  section { margin-top: 34px; }
-  section h2 {
-    font-size: 18px;
-    border-left: 6px solid #e8a33d;
-    padding-left: 10px;
-    margin-bottom: 14px;
-  }
-  .item {
-    display: flex;
-    gap: 14px;
-    background: #fff;
-    border: 1px solid #eee3d3;
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-    align-items: center;
-  }
-  .item img.photo {
-    width: 104px; height: 104px;
-    object-fit: contain;
-    border-radius: 8px;
-    flex-shrink: 0;
-    background: #fff;
-  }
-  .item .body { flex: 1; min-width: 0; }
-  .item .name { font-size: 15.5px; font-weight: bold; line-height: 1.45; }
-  .item .note { font-size: 13.5px; color: #555; margin: 3px 0 8px; }
-  .item .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .item .price { font-size: 12.5px; color: #888; }
-  .item a.btn {
-    display: inline-block;
-    background: #bf0000;
-    color: #fff;
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: bold;
-    padding: 7px 16px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .outro { display: flex; align-items: flex-end; gap: 10px; margin-top: 30px; }
-  .outro img.chara { width: 84px; flex-shrink: 0; }
-  footer { margin-top: 40px; font-size: 12px; color: #999; text-align: center; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:#FFF7EA; color:#3A2A1A; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 14px 40px; }
+  header img { width:100%; display:block; border-radius:0 0 18px 18px; }
+  nav.tags { position:sticky; top:0; z-index:10; background:#FFF7EA; padding:10px 0 8px; display:flex; flex-wrap:wrap; gap:6px; }
+  nav.tags a { flex:1 1 30%; text-align:center; text-decoration:none; background:#fff; color:#8A4B12; border:2px solid #F0A13C; border-radius:999px; padding:8px 2px; font-size:13px; font-weight:bold; }
+  nav.tags a:active { background:#FDEBC8; }
+  section { margin-top:26px; scroll-margin-top:110px; }
+  .cat-head { display:flex; align-items:flex-end; gap:10px; margin-bottom:6px; }
+  .cat-head img.guide { height:92px; width:auto; }
+  .bubble { position:relative; background:#fff; border:2px solid #E8D9BE; border-radius:14px; padding:8px 12px; font-size:13px; margin-bottom:14px; }
+  .bubble:before { content:""; position:absolute; left:-9px; bottom:16px; border-width:6px 9px 6px 0; border-style:solid; border-color:transparent #E8D9BE transparent transparent; }
+  .cat-title { font-size:19px; font-weight:bold; color:#8A4B12; border-bottom:3px solid #F6C667; padding-bottom:4px; margin-bottom:12px; }
+  .card { display:flex; gap:12px; background:#fff; border-radius:16px; padding:12px; margin-bottom:12px; box-shadow:0 2px 6px rgba(120,72,20,.08); }
+  .card img { width:96px; height:96px; object-fit:contain; border-radius:10px; background:#FFFDF8; flex:none; }
+  .card .info { flex:1; min-width:0; }
+  .card h3 { font-size:15px; line-height:1.4; margin-bottom:4px; }
+  .card p { font-size:12.5px; color:#6B5138; line-height:1.5; margin-bottom:6px; }
+  .price { font-size:14px; font-weight:bold; color:#B3541E; margin-bottom:8px; }
+  .btn { display:inline-block; background:#D63A2F; color:#fff; text-decoration:none; font-size:13.5px; font-weight:bold; padding:8px 18px; border-radius:999px; }
+  .shop-card { background:#fff; border-radius:16px; padding:16px; margin-bottom:12px; box-shadow:0 2px 6px rgba(120,72,20,.08); text-align:center; }
+  .shop-card img.logo { width:78%; max-width:340px; display:block; margin:0 auto 10px; }
+  .shop-card h3 { font-size:16px; margin-bottom:6px; }
+  .shop-card p { font-size:12.5px; color:#6B5138; line-height:1.6; margin-bottom:10px; }
+  .stamp-links { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .stamp-links a { background:#06C755; color:#fff; text-decoration:none; font-weight:bold; font-size:13.5px; padding:11px 4px; border-radius:12px; }
+  .outro { display:flex; align-items:flex-end; gap:10px; margin-top:30px; }
+  .outro img { height:96px; width:auto; }
+  .selector { margin-top:34px; background:#fff; border-radius:16px; padding:18px 16px; box-shadow:0 2px 6px rgba(120,72,20,.08); }
+  .selector .head { display:flex; align-items:center; gap:14px; margin-bottom:10px; }
+  .selector img { width:84px; height:84px; border-radius:50%; object-fit:cover; flex:none; }
+  .selector h2 { font-size:17px; color:#8A4B12; }
+  .selector p { font-size:13.5px; line-height:1.8; color:#4A3826; }
+  footer { margin-top:22px; font-size:11.5px; color:#9A8468; line-height:1.7; text-align:center; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <header><img src="img/header.jpg" alt="給食会社の購買部長がセレクション"></header>
 
-<header>
-  <img src="img/header.jpg" alt="給食会社の購買部長がセレクション" style="width:100%; border-radius:14px; display:block;">
-</header>
+  <nav class="tags">
+    <a href="#eisei">衛生・安全</a>
+    <a href="#dougu">調理の道具</a>
+    <a href="#mi">身につけるもの</a>
+    <a href="#netsu">熱中症対策</a>
+    <a href="#shoku">食材と本</a>
+    <a href="#shomo">洗濯・消耗品</a>
+    <a href="#shop">ショップ＆スタンプ</a>
+  </nav>
 
-<section>
-  <h2>衛生・安全</h2>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/kaumall/cabinet/500_319/a0100461sl.jpg?downsize=200:*" alt="中心温度計">
-    <div class="body">
-      <div class="name">中心温度計 エー・アンド・デイ AD5625</div>
-      <div class="note">加熱と冷却の確認はこれ。検食の相棒です。</div>
-      <div class="row"><span class="price">2,750円（税込）</span><a class="btn" href="https://a.r10.to/hYnfbN">楽天で見る</a></div>
+  <section id="eisei">
+    <div class="cat-head">
+      <img class="guide" src="img/guide_sugar.png" alt="あげぱんちゃん">
+      <div class="bubble">衛生・安全は、ぼくシュガーが案内するよ。やってみよう！</div>
     </div>
+    <div class="cat-title">衛生・安全</div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/kawasyou/cabinet/item_others/ad-5625.jpg?_ex=300x300&s=0&r=1" alt="中心温度計">
+      <div class="info">
+        <h3>中心温度計 A&amp;D AD-5625</h3>
+        <p>加熱の確認に使う、現場の基本の一本。</p>
+        <div class="price">2,750円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hYnfbN">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/auc-ookawakiyoshi/cabinet/iitem/saraya/54320.jpg?_ex=300x300&s=0&r=1" alt="アルペットNV">
+      <div class="info">
+        <h3>サラヤ アルペットNV 5L</h3>
+        <p>ノロウイルス対策に使われる手指消毒剤。厚労省の資料にも載っているタイプ。</p>
+        <div class="price">3,300円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hFkegv">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/tatsumaxmega777/cabinet/saraya/img_ny-ny_03.jpg?_ex=300x300&s=0&r=1" alt="シャボネットP-5">
+      <div class="info">
+        <h3>サラヤ シャボネットP-5 5kg</h3>
+        <p>手洗いの基本。殺菌・消毒ができる薬用ハンドソープの業務用。</p>
+        <div class="price">4,150円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hP2qJO">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/sizaicom/cabinet/06697832/imgrc0106105745.jpg?_ex=300x300&s=0&r=1" alt="ニトリルグローブ">
+      <div class="info">
+        <h3>ニトリルグローブ 100枚入</h3>
+        <p>調理・清掃の使い捨て手袋。サイズはリンク先で確認を。</p>
+        <div class="price">992円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/h9kJ92">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/prosteaoutletstore/cabinet/06070552/imgrc0106007705.jpg?_ex=300x300&s=0&r=1" alt="ハンドブラシ">
+      <div class="info">
+        <h3>高砂 HPハンドブラシS ハード（白）</h3>
+        <p>爪の間や指先の洗浄に。手洗いの仕上げに置いておくブラシ。</p>
+        <div class="price">979円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/h5jF59">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/fsmarket/cabinet/sry0001/fps-sry0017.jpg?downsize=320:*" alt="手洗いチェッカーLED">
+      <div class="info">
+        <h3>サラヤ 手洗いチェッカーLED セット</h3>
+        <p>手洗い研修の定番。洗い残しが目で見える。蛍光灯型より安く、電池でも使える。</p>
+        <div class="price">18,920円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hF1Ugd">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/eisei-labo/cabinet/img/item_detail/1c/imgrc0110738593.jpg?_ex=300x300&s=0&r=1" alt="手洗いチェッカーBLB">
+      <div class="info">
+        <h3>サラヤ 手洗いチェッカー BLB（蛍光灯型）</h3>
+        <p>スタンド型の蛍光灯タイプ。研修室に据え置いて使うならこちら。</p>
+        <div class="price">34,100円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hgB6QO">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/denzaido/cabinet/0214/4992712060051.jpg?_ex=200x200&s=0&r=1" alt="交換ランプ">
+      <div class="info">
+        <h3>ブラックライトブルーランプ 27W（交換用）</h3>
+        <p>蛍光灯型チェッカーの交換ランプ。切れる前に予備を一本。</p>
+        <div class="price">9,875円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hPgGBP">楽天で見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="dougu">
+    <div class="cat-head">
+      <img class="guide" src="img/guide_cocoa.png" alt="ココアぱんちゃん">
+      <div class="bubble">調理の道具はココアが案内するよ。ひらめいた！</div>
+    </div>
+    <div class="cat-title">調理の道具</div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/meichou/cabinet/02446328/imgrc0103272378.jpg?_ex=300x300&s=0&r=1" alt="防水スケール">
+      <div class="info">
+        <h3>タニタ 防水スケール KW-001</h3>
+        <p>2kgまで1g単位。水場で使える防水タイプ。</p>
+        <div class="price">5,429円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hPA2US">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/aruaru-2gouten/cabinet/06775684/imgrc0106120244.jpg?_ex=300x300&s=0&r=1" alt="りんご皮むき器">
+      <div class="info">
+        <h3>りんごの皮むき器（下村工業）</h3>
+        <p>大量のりんごの皮むきを手早く。給食の果物の日に。</p>
+        <div class="price">2,980円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/hgEXqZ">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/houshi/cabinet/compass1715726645.gif?_ex=300x300&s=0&r=1" alt="キンピラピーラー">
+      <div class="info">
+        <h3>プログレード 快速キンピラピーラー</h3>
+        <p>ごぼうやにんじんの千切りが速い。きんぴらの日の時短に。</p>
+        <div class="price">1,369円〜（送料別）</div>
+        <a class="btn" href="https://a.r10.to/hYCH3F">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/minatoworks/cabinet/item/senkichi/imgrc0101003558.jpg?_ex=300x300&s=0&r=1" alt="小刀">
+      <div class="info">
+        <h3>千吉 PC小刀 ゼンコウ</h3>
+        <p>細かい作業用の小刀。飾り切りや検品の開封にも。</p>
+        <div class="price">1,155円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/hPbkoj">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/r-ccs/cabinet/04227064/imgrc008440414.jpg?_ex=300x300&s=0&r=1" alt="ペティナイフ">
+      <div class="info">
+        <h3>ペティナイフ 12cm 濃州正宗作</h3>
+        <p>手元作業の取り回しがいい、小ぶりな一本。</p>
+        <div class="price">2,230円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/h5VbVa">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/rastatools/cabinet/08155072/146061s.jpg?downsize=300:*" alt="回転釜用オイル">
+      <div class="info">
+        <h3>グリーンエース GA マシンオイル（回転釜用）</h3>
+        <p>回転釜など食品機械のメンテナンス用オイル。</p>
+        <div class="price">517円〜（送料別）</div>
+        <a class="btn" href="https://a.r10.to/h5MMbV">楽天で見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="mi">
+    <div class="cat-head">
+      <img class="guide" src="img/guide_kinako.png" alt="きなこぱんちゃん">
+      <div class="bubble">身につけるものと手のケアは、きなこが案内するね。だいじょうぶだよ。</div>
+    </div>
+    <div class="cat-title">身につけるもの・手のケア</div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/3yoapparel/cabinet/03773577/imgrc0106051118.jpg?_ex=300x300&s=0&r=1" alt="白衣">
+      <div class="info">
+        <h3>白衣（給食衣）SERVO FJPU-1802</h3>
+        <p>調理員用の給食衣。サイズはリンク先で確認を。</p>
+        <div class="price">619円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/hPuEwh">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/kawasyou/cabinet/shoes/ckk-008.jpg?_ex=300x300&s=0&r=1" alt="キッチンクルー">
+      <div class="info">
+        <h3>キッチンクルー（厨房シューズ）26.0cm</h3>
+        <p>水や油で滑りにくい厨房用シューズ。</p>
+        <div class="price">3,592円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hgIW2s">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/hitline/cabinet/shouhin/syr/kuresu_l.jpg?_ex=300x300&s=0&r=1" alt="キッチンローション">
+      <div class="info">
+        <h3>サラヤ キッチンローション 480ml</h3>
+        <p>水仕事のあとの手荒れケアに。厨房に置けるタイプ。</p>
+        <div class="price">4,864円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/hFGOcX">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/yuskin/cabinet/pump/180g_pump.jpg?_ex=300x300&s=0&r=1" alt="ユースキン">
+      <div class="info">
+        <h3>ユースキン 180g ポンプタイプ</h3>
+        <p>手荒れの定番。ポンプ式で使いやすい。</p>
+        <div class="price">1,760円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/hFGOiU">楽天で見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="netsu">
+    <div class="cat-head">
+      <img class="guide" src="img/guide_matcha.png" alt="まっちゃぱんちゃん">
+      <div class="bubble">熱中症対策は、まっちゃが案内します。ちょっと考えてみよう。</div>
+    </div>
+    <div class="cat-title">熱中症対策</div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/himaraya/cabinet/0000001192c/0000001192503_r1_01.jpg?downsize=300:*" alt="アイスベスト">
+      <div class="info">
+        <h3>タルテックス アイスベスト（アイスパック4個付）</h3>
+        <p>保冷剤を入れて着るベスト。夏の厨房の暑さ対策に。</p>
+        <div class="price">2,960円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/h5fWJE">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/k-relight/cabinet/07868742/imgrc0100385044.jpg?downsize=200:*" alt="ポカリスエットパウダー">
+      <div class="info">
+        <h3>ポカリスエットパウダー 10L用×50袋</h3>
+        <p>粉末のまとめ買い。水で溶かして現場の水分補給に。</p>
+        <div class="price">24,280円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hgVYtQ">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/soukaidrink/cabinet/503/4987035332503.jpg?_ex=200x200&s=0&r=1" alt="ポカリスエット900ml">
+      <div class="info">
+        <h3>ポカリスエット 900ml×12本入</h3>
+        <p>すぐ配れるボトルタイプ。価格はリンク先で確認を。</p>
+        <a class="btn" href="https://a.r10.to/h5j564">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/sendai-meiban/cabinet/heatstroke/5274131.jpg?_ex=200x200&s=0&r=1" alt="パンチクール">
+      <div class="info">
+        <h3>パンチクール 瞬間冷却剤</h3>
+        <p>叩くと冷える使い捨ての冷却剤。救急箱と一緒に備蓄。</p>
+        <div class="price">2,980円〜（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/h5Vv1n">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/nunoviki/cabinet/item-p/imgrc0112213554.jpg?_ex=200x200&s=0&r=1" alt="OS-1ゼリー">
+      <div class="info">
+        <h3>OS-1ゼリー 200g×120個セット</h3>
+        <p>経口補水ゼリー。脱水時の備えとして施設の備蓄に。</p>
+        <div class="price">21,700円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hgBr8F">楽天で見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="shoku">
+    <div class="cat-head">
+      <img class="guide" src="img/guide_kinako.png" alt="きなこぱんちゃん">
+      <div class="bubble">食材と本は、きなこが案内するね。</div>
+    </div>
+    <div class="cat-title">食材と本</div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/profoods/cabinet/image12/1040365_1.jpg?_ex=300x300&s=0&r=1" alt="イナアガーA">
+      <div class="info">
+        <h3>かんてんぱぱ イナアガーA 10g×5袋</h3>
+        <p>ゼリーや水ようかんの凝固剤。給食のデザート作りに。</p>
+        <div class="price">367円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/h4zkSU">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/profoods/cabinet/image9/1030080_1.jpg?_ex=300x300&s=0&r=1" alt="よつ葉バター">
+      <div class="info">
+        <h3>よつ葉バター（加塩）450g 業務用</h3>
+        <p>料理にも製パンにも使う、冷蔵のポンドバター。</p>
+        <div class="price">1,180円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/h5tX91">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://shop.r10s.jp/book/cabinet/0264/9784789510264_1_74.jpg?fitin=560:400&composite-to=*,*|560:400" alt="八訂食品成分表2026">
+      <div class="info">
+        <h3>八訂食品成分表2026</h3>
+        <p>栄養計算の基準書。2026年版は栄養計算ソフト・電子版成分表付き（2026年2月発売）。</p>
+        <div class="price">1,870円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hYlV86">楽天で見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="shomo">
+    <div class="cat-head">
+      <img class="guide" src="img/guide_cocoa.png" alt="ココアぱんちゃん">
+      <div class="bubble">洗濯と消耗品はココアが案内するよ。</div>
+    </div>
+    <div class="cat-title">洗濯・消耗品</div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/kenkoulife/cabinet/attackzero/imgrc0106140100.jpg?_ex=300x300&s=0&r=1" alt="アタックZERO">
+      <div class="info">
+        <h3>アタックZERO ワンハンド 380g</h3>
+        <p>白衣やエプロンの洗濯に。片手で計量できるタイプ。</p>
+        <div class="price">983円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/hgUeiJ">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/poly-stadium/cabinet/ecotaibox/bx/45l/bx-530n_2k.jpg?downsize=250:*" alt="ゴミ袋">
+      <div class="info">
+        <h3>ごみ袋 45L 箱タイプ 100枚×2小箱</h3>
+        <p>箱から1枚ずつ取り出せるタイプ。厨房の常備品。</p>
+        <div class="price">2,020円（送料無料）</div>
+        <a class="btn" href="https://a.r10.to/hPhmt9">楽天で見る</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://tshop.r10s.jp/marumitou/cabinet/09766475/imgrc0105982009.jpg?_ex=300x300&s=0&r=1" alt="トイレットペーパー">
+      <div class="info">
+        <h3>トイレットペーパー 5倍巻き 16ロール</h3>
+        <p>長持ちする5倍巻き。交換の手間が減る。</p>
+        <div class="price">3,130円（送料別）</div>
+        <a class="btn" href="https://a.r10.to/hPWjOn">楽天で見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="cat-title">ふーぴょんショップ＆LINEスタンプ</div>
+
+    <div class="shop-card">
+      <img class="logo" src="img/agepan_bros_logo.jpg" alt="AGEPAN BROS.">
+      <h3>ふーぴょんのグッズ（SUZURI）</h3>
+      <p>ふーぴょんと揚げパンブラザーズのグッズは、SUZURIのSTUDIO TOMOショップで販売しています。</p>
+      <a class="btn" href="https://suzuri.jp/STUDIOTOMO/products">ショップを見る</a>
+    </div>
+
+    <div class="shop-card">
+      <h3>LINEスタンプ</h3>
+      <p>毎日のトークで使える、ふーぴょんたちのスタンプです。</p>
+      <div class="stamp-links">
+        <a href="https://line.me/S/sticker/49822562">ふーぴょん</a>
+        <a href="https://line.me/S/sticker/38552347">あげぱんちゃん</a>
+        <a href="https://line.me/S/sticker/38552355">しろっぷ</a>
+        <a href="https://line.me/S/sticker/38559997">キツネ</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="outro">
+    <img src="img/agepan.png" alt="あげぱんちゃん">
+    <div class="bubble">道具選びの参考になったらうれしいな。今日の給食も楽しみ！</div>
   </div>
 
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/cookcoat/cabinet/compass1650862379.jpg?_ex=200x200&s=0&r=1" alt="アルペットNV">
-    <div class="body">
-      <div class="name">サラヤ アルペットNV 5L</div>
-      <div class="note">ノロ対策の定番。厚生労働省の資料にも掲載されているアルコール製剤です。</div>
-      <div class="row"><span class="price">3,300円（税込・送料無料）</span><a class="btn" href="https://a.r10.to/hFkegv">楽天で見る</a></div>
+  <div class="selector">
+    <div class="head">
+      <img src="img/selector.jpg" alt="セレクション者">
+      <h2>セレクション者について</h2>
     </div>
+    <p>元学校栄養士で、給食会社の購買部長をしています。協会の購買選定委員長も務めていました。</p>
+    <p>ここで紹介しているのは、給食の現場で日ごろ使われているものの中から、長く使えて、コストパフォーマンスに優れたものだけです。</p>
+    <p>道具選びの参考になればうれしいです。</p>
   </div>
 
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/tatsumax/cabinet/syohin/t01000383/t010003838967.jpg?downsize=100:*" alt="シャボネット">
-    <div class="body">
-      <div class="name">サラヤ シャボネットP-5 5kg</div>
-      <div class="note">学校の手洗いといえばこれ。給食室でも現役の石けん液です。</div>
-      <div class="row"><span class="price">4,150円（税込・送料無料）</span><a class="btn" href="https://a.r10.to/hP2qJO">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/shizaicom-rt/cabinet/kawanishi/gloves/imgrc0141118019.jpg?downsize=250:*" alt="川西ニトリルグローブ">
-    <div class="body">
-      <div class="name">川西工業 ニトリルグローブ 2068（100枚入）</div>
-      <div class="note">指先エンボスで、濡れても滑らない。食品衛生法適合のニトリル手袋です。</div>
-      <div class="row"><span class="price">992円（税込・送料別）</span><a class="btn" href="https://a.r10.to/h9kJ92">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/pro-ste/cabinet/item-147/00573437-01.jpg?_ex=360x360&s=0&r=1" alt="高砂ハンドブラシ">
-    <div class="body">
-      <div class="name">高砂 HPハンドブラシS ハード 白</div>
-      <div class="note">器具の隅まで届くハード毛。異物混入に配慮した衛生設計のブラシです。</div>
-      <div class="row"><span class="price">979円（税込・送料別）</span><a class="btn" href="https://a.r10.to/h5jF59">楽天で見る</a></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>調理の道具</h2>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/meicho/cabinet/mainlogo/02/7-0566-0201.jpg?downsize=280:*" alt="タニタスケール">
-    <div class="body">
-      <div class="name">タニタ デジタルクッキングスケール KW-001</div>
-      <div class="note">防水だから水回りでも安心。2kgまで1g単位、日本製です。</div>
-      <div class="row"><span class="price">5,429円（税込・送料無料）</span><a class="btn" href="https://a.r10.to/hPA2US">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/fbird/cabinet/00349905/ark-691-1.jpg?downsize=320:*" alt="りんごの皮むき器">
-    <div class="body">
-      <div class="name">りんごの皮むき器 味わい食房 ARK-691（下村工業）</div>
-      <div class="note">大量のりんごも回すだけ。給食の果物処理が速くなります。</div>
-      <div class="row"><span class="price">2,980円（税込・送料別）</span><a class="btn" href="https://a.r10.to/hgEXqZ">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/kounotorinodvd/cabinet/02606407/08433013/11698871/imgrc0132914262.jpg?downsize=300:*" alt="キンピラピーラー">
-    <div class="body">
-      <div class="name">プログレード 快速キンピラピーラー PG-638（下村工業）</div>
-      <div class="note">きんぴらの千切りが一気に終わる、クシ刃タイプです。</div>
-      <div class="row"><span class="price">1,369円〜（税込）</span><a class="btn" href="https://a.r10.to/hYCH3F">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/minatodenk/cabinet/fs/0002/fs-0002363.jpg?_ex=540x540&s=0&r=1" alt="千吉 PC小刀">
-    <div class="body">
-      <div class="name">千吉 PC小刀 ゼンコウ</div>
-      <div class="note">芯取りや飾り切り、小回りの効く一本です。</div>
-      <div class="row"><span class="price">1,155円（税込・送料別）</span><a class="btn" href="https://a.r10.to/hPbkoj">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/livingut/cabinet/maker_satake1/404840.jpg?downsize=240:*" alt="ペティナイフ">
-    <div class="body">
-      <div class="name">ペティナイフ12cm 濃州正宗作</div>
-      <div class="note">関の刃物。細かい作業用に現場で使えるペティです。</div>
-      <div class="row"><span class="price">2,230円（税込）</span><a class="btn" href="https://a.r10.to/h5VbVa">楽天で見る</a></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>身につけるもの・手のケア</h2>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/sanyo-apparel/cabinet/mcu/spx01-fjpu-1802-a9.jpg?_ex=200x200&s=0&r=1" alt="サーヴォ白衣">
-    <div class="body">
-      <div class="name">サーヴォ 食品用白衣 FJPU-1802（ホワイト）</div>
-      <div class="note">ノーポケット・比翼仕様。異物混入対策の基本形の白衣です。</div>
-      <div class="row"><span class="price">619円（税込・送料別）</span><a class="btn" href="https://a.r10.to/hPuEwh">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/kaumall/cabinet/500_319/a0187581sl.jpg?downsize=200:*" alt="キッチンクルー">
-    <div class="body">
-      <div class="name">川西工業 キッチンクルー ホワイト</div>
-      <div class="note">油で滑る床でも踏ん張れる、厨房の作業靴です。</div>
-      <div class="row"><span class="price">3,592円（税込・送料無料）</span><a class="btn" href="https://a.r10.to/hgIW2s">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/hitline/cabinet/item/1/00/4987696461000_1.jpg?downsize=400:*" alt="キッチンローション">
-    <div class="body">
-      <div class="name">サラヤ キッチンローション 480ml</div>
-      <div class="note">作業の前後に塗って、手あれを防ぐ厨房用ローションです。</div>
-      <div class="row"><span class="price">4,864円（税込）</span><a class="btn" href="https://a.r10.to/hFGOcX">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/yuskin/cabinet/itemimg_202006/yu_180_mi_7.jpg?downsize=350:*" alt="ユースキン">
-    <div class="body">
-      <div class="name">ユースキン 180g ポンプ</div>
-      <div class="note">手荒れの最後の砦。調理員の常備品です。</div>
-      <div class="row"><span class="price">1,760円（税込・送料別）</span><a class="btn" href="https://a.r10.to/hFGOiU">楽天で見る</a></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>洗濯・消耗品</h2>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/yoikenkou/cabinet/tama01/1set/4901301466341-1.jpg?downsize=300:*" alt="アタックZERO">
-    <div class="body">
-      <div class="name">アタックZERO ワンハンド 380g</div>
-      <div class="note">白衣の汚れ落としに。ワンハンドで計量いらずです。</div>
-      <div class="row"><span class="price">983円（税込・送料別）</span><a class="btn" href="https://a.r10.to/hgUeiJ">楽天で見る</a></div>
-    </div>
-  </div>
-
-  <div class="item">
-    <img class="photo" src="https://tshop.r10s.jp/auc-eco-toiletpaper/cabinet/business/long/07536025/imgrc0118089802.jpg?downsize=300:*" alt="トイレットペーパー">
-    <div class="body">
-      <div class="name">トイレットペーパー 5倍巻き 16ロール（丸富製紙）</div>
-      <div class="note">5倍巻きで交換の手間が減る。施設の消耗品管理が楽になります。</div>
-      <div class="row"><span class="price">3,130円（税込）</span><a class="btn" href="https://a.r10.to/hPWjOn">楽天で見る</a></div>
-    </div>
-  </div>
-</section>
-
-<div class="outro">
-  <img class="chara" src="img/agepan.png" alt="あげぱんちゃん">
-  <div class="bubble">気になるものがあったら、のぞいてみてね。<br>今日の給食も楽しみ！</div>
-</div>
-
-<section>
-  <h2>セレクション者について</h2>
-  <div class="item" style="align-items:flex-start;">
-    <img class="photo" src="img/selector.jpg" alt="セレクション者" style="border-radius:50%; object-fit:cover;">
-    <div class="body">
-      <div class="name">横山 友則（STUDIO TOMO）</div>
-      <div class="note" style="font-size:14px; color:#444;">元学校栄養士で、給食会社の購買部長をしています。協会では購買選定の委員長を務めた経験もあります。<br>
-      このページでは、現場で日ごろから使われていて、長く使えて、コストパフォーマンスにも優れたものだけを紹介しています。給食の現場で働く方や、これから給食の仕事をはじめる方の、道具選びの参考になればうれしいです。</div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div>※このページのリンクはアフィリエイトリンクです。リンク先で購入されると売上の一部が還元されますが、購入価格は変わりません。</div>
-  <div>価格は2026年12月時点のものです。在庫・価格は変動します。</div>
-  <div style="margin-top:10px;">© STUDIO TOMO</div>
-</footer>
-
+  <footer>
+    ※このページの一部リンクにはアフィリエイトを含みます。<br>
+    価格は2026年12月時点のものです。最新の価格はリンク先でご確認ください。
+  </footer>
 </div>
 </body>
 </html>
