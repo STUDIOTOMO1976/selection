@@ -10,7 +10,11 @@
   body { font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:#FFF7EA; color:#3A2A1A; }
   .wrap { max-width:640px; margin:0 auto; padding:0 14px 40px; }
   header img { width:100%; display:block; border-radius:0 0 18px 18px; }
-  nav.tags { position:sticky; top:0; z-index:10; background:#FFF7EA; padding:10px 0 8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .searchbox { position:sticky; top:0; z-index:11; background:#FFF7EA; padding:10px 0 6px; }
+  .searchbox input { width:100%; font-size:15px; padding:11px 14px; border:2px solid #F0A13C; border-radius:999px; background:#fff; color:#3A2A1A; outline:none; }
+  .searchbox input:focus { border-color:#D63A2F; }
+  #hitcount { font-size:12px; color:#8A4B12; padding:4px 6px 0; min-height:16px; }
+  nav.tags { position:sticky; top:56px; z-index:10; background:#FFF7EA; padding:4px 0 8px; display:flex; flex-wrap:wrap; gap:6px; }
   nav.tags a { flex:1 1 30%; text-align:center; text-decoration:none; background:#fff; color:#8A4B12; border:2px solid #F0A13C; border-radius:999px; padding:8px 2px; font-size:13px; font-weight:bold; }
   nav.tags a:active { background:#FDEBC8; }
   section { margin-top:26px; scroll-margin-top:110px; }
@@ -45,6 +49,11 @@
 <body>
 <div class="wrap">
   <header><img src="img/header.jpg" alt="給食会社の購買部長がセレクション"></header>
+
+  <div class="searchbox">
+    <input type="search" id="q" placeholder="🔍 商品名でさがす（例：手袋、ポカリ、白衣）">
+    <div id="hitcount"></div>
+  </div>
 
   <nav class="tags">
     <a href="#eisei">衛生・安全</a>
@@ -435,5 +444,26 @@
     価格は2026年12月時点のものです。最新の価格はリンク先でご確認ください。
   </footer>
 </div>
+<script>
+  var q = document.getElementById('q');
+  var hit = document.getElementById('hitcount');
+  q.addEventListener('input', function(){
+    var word = q.value.trim().toLowerCase();
+    var cards = document.querySelectorAll('.card, .shop-card');
+    var count = 0;
+    cards.forEach(function(c){
+      var show = !word || c.textContent.toLowerCase().indexOf(word) >= 0;
+      c.style.display = show ? '' : 'none';
+      if (show) count++;
+    });
+    document.querySelectorAll('section').forEach(function(s){
+      var visible = s.querySelectorAll('.card:not([style*="none"]), .shop-card:not([style*="none"])');
+      s.style.display = (!word || visible.length > 0) ? '' : 'none';
+    });
+    var outro = document.querySelector('.outro');
+    if (outro) outro.style.display = word ? 'none' : '';
+    hit.textContent = word ? (count > 0 ? '「' + q.value.trim() + '」が ' + count + ' 件見つかりました' : '「' + q.value.trim() + '」は見つかりませんでした') : '';
+  });
+</script>
 </body>
 </html>
